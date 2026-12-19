@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <main class="app wide">
+      <header class="home-head">
+        <h1>Quiz Hub</h1>
+        <p class="lead">
+          Choose a quiz to begin. Your progress is saved, so you can leave and
+          come back anytime.
+        </p>
+      </header>
+
+      <section class="quiz-grid" id="quizGrid">
+        <p class="note">Loading quizzes...</p>
+      </section>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="quizzes/quizzes.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

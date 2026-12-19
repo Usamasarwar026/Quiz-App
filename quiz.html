@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <main class="app">
+      <section id="start" class="card screen hidden">
+        <h1 id="quizTitle">Quiz</h1>
+        <p class="lead" id="quizDesc"></p>
+        <ul class="chips">
+          <li id="chipQuestions"></li>
+          <li id="chipTime"></li>
+          <li>Skip &amp; return anytime</li>
+        </ul>
+        <div class="actions">
+          <button class="btn primary pulse" id="startBtn">Start quiz</button>
+            <a class="btn ghost" href="index.html">← Back</a>
+        </div>
+      </section>
+
+      <section id="quiz" class="card screen hidden">
+        <header class="q-head">
+          <div>
+            <span id="qCount" class="q-count"></span>
+            <span id="qAnswered" class="q-answered"></span>
+          </div>
+          <div class="timer" id="timer" title="Time left for the whole test">
+            <span class="timer-dot"></span><span id="timerText">00:00</span>
+          </div>
+        </header>
+        <div class="t-bar"><i id="timerFill"></i></div>
+
+        <div class="q-body" id="qBody">
+          <h2 id="qText"></h2>
+          <div class="options" id="options"></div>
+        </div>
+
+        <div class="controls">
+          <button class="btn ghost" id="prevBtn">Previous</button>
+          <button class="btn link" id="clearBtn">Clear answer</button>
+          <button class="btn primary" id="nextBtn">Next</button>
+        </div>
+
+        <nav class="navigator" aria-label="Question navigator">
+          <div class="nav-top">
+            <span>Jump to a question</span>
+            <button class="btn link" id="submitNowBtn">Submit now</button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="legend">
+            <span><i class="lg current"></i>Current</span>
+            <span><i class="lg done"></i>Answered</span>
+            <span><i class="lg"></i>Not answered</span>
+          </div>
+        </nav>
+      </section>
+
+      <section id="result" class="card screen hidden">
+        <h1>Your result</h1>
+        <p class="lead" id="resultNote"></p>
+
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-text">
+            <strong id="percent">0%</strong><span id="scoreText"></span>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat ok"><strong id="statCorrect">0</strong>Correct</div>
+          <div class="stat bad"><strong id="statWrong">0</strong>Wrong</div>
+          <div class="stat skip">
+            <strong id="statSkipped">0</strong>Skipped
+          </div>
+          <div class="stat"><strong id="statTime">0:00</strong>Time used</div>
+        </div>
+
+        <h2 class="review-title">Answer review</h2>
+        <div class="review" id="review"></div>
+
+        <div class="actions">
+          <button class="btn primary" id="retryBtn">Retake quiz</button>
+            <a class="btn ghost" href="index.html">← Back to main page</a>
+        </div>
+      </section>
+
+      <section id="error" class="card screen hidden">
+        <h1>Quiz not found</h1>
+        <p class="lead" id="errorText"></p>
+        <a class="btn primary" href="index.html">Back to all quizzes</a>
+      </section>
+    </main>
+
+    <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-box">
+        <h3>Submit your test?</h3>
+        <p id="modalText"></p>
+        <div class="modal-actions">
+          <button class="btn ghost" id="modalCancel">Keep working</button>
+          <button class="btn primary" id="modalConfirm">Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/quiz.js"></script>
+  </body>
+</html>
